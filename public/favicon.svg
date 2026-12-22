@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IntentVale">
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="#101113"/>
-  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="11.25" fill="none" stroke="#303237" stroke-width="1.5"/>
-  <rect x="15" y="16" width="7" height="32" fill="#F5C542"/>
-  <path d="M27 16 L37.5 46" stroke="#F5C542" stroke-width="7" stroke-linecap="square" fill="none"/>
-  <path d="M37.5 46 L48 16" stroke="#F5F5F2" stroke-width="7" stroke-linecap="square" fill="none"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Lead Keystone</title><rect width="64" height="64" rx="14" fill="#123029"/><path d="M3.0 48.0A29 29 0 0 1 20.2 22.5L26.3 36.2A14 14 0 0 0 18.0 48.5Z" fill="#ECE9DD"/><path d="M43.8 22.5A29 29 0 0 1 61.0 48.0L46.0 48.5A14 14 0 0 0 37.7 36.2Z" fill="#ECE9DD"/><path d="M19.9 11.9A39 39 0 0 1 44.1 11.9L35.4 38.5A11 11 0 0 0 28.6 38.5Z" fill="#F0B27A"/></svg>

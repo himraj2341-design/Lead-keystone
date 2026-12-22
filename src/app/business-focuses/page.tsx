@@ -1,53 +1,28 @@
 import type { Metadata } from "next";
-import { BusinessHero } from "@/components/business/BusinessHero";
-import { BusinessFocus } from "@/components/business/BusinessFocus";
-import { Industries } from "@/components/business/Industries";
 import { AdvertiserPartnerships } from "@/components/business/AdvertiserPartnerships";
-import { PartnershipCTA } from "@/components/home/PartnershipCTA";
-import { focuses } from "@/lib/focuses";
+import { BusinessHero } from "@/components/business/BusinessHero";
+import { FocusGuide } from "@/components/business/FocusGuide";
+import { Industries } from "@/components/business/Industries";
+import { KeystoneCTA } from "@/components/ui/KeystoneCTA";
 
 export const metadata: Metadata = {
   title: "Business Focuses",
   description:
-    "First-party email marketing, native advertising, performance media buying and consumer lead generation for personal lending, auto insurance, financial services and consumer brands.",
+    "Email marketing, native advertising, media buying and lead generation from Lead Keystone, with a focus on personal loans, auto insurance and financial services.",
 };
 
 export default function BusinessFocusesPage() {
-  const channels = focuses.filter((focus) => focus.layout === "split");
-  const verticals = focuses.filter((focus) => focus.layout === "ledger");
-
   return (
     <>
       <BusinessHero />
-
-      <div className="border-t border-line">
-        {channels.map((focus, i) => (
-          <div key={focus.id} className={i % 2 === 1 ? "border-y border-line bg-ink-900" : undefined}>
-            <BusinessFocus focus={focus} />
-          </div>
-        ))}
-      </div>
-
-      <div className="relative">
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[480px] bg-diagonal opacity-40 mask-fade-b" />
-        <div className="relative pt-6">
-          {verticals.map((focus) => (
-            <BusinessFocus key={focus.id} focus={focus} />
-          ))}
-        </div>
-      </div>
-
+      <FocusGuide />
       <Industries />
       <AdvertiserPartnerships />
-      <PartnershipCTA
-        eyebrow="Work with IntentVale"
-        title={
-          <>
-            Ready to reach consumers <span className="bg-ink-950 px-3 text-gold">with intent?</span>
-          </>
-        }
-        text="Share your products, target customers and acquisition goals. Our team will respond with an initial view of how IntentVale could support your program."
-        cta="Contact Our Team"
+      <KeystoneCTA
+        title="Not sure where to begin?"
+        text="Tell us what you sell and who buys it. We will suggest a sensible first campaign, or say so if we are not the right fit."
+        cta="Contact our team"
+        href="/contact"
       />
     </>
   );

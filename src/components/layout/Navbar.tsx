@@ -3,137 +3,71 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 import { cn } from "@/components/ui/cn";
 import { navItems } from "@/lib/site";
 
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
-    const onResize = () => {
-      if (window.innerWidth >= 1024) setOpen(false);
-    };
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    window.addEventListener("resize", onResize);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("resize", onResize);
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const close = () => setOpen(false);
+  const links = navItems.map((item) => {
+    const active = pathname === item.href;
+    return (
+      <li key={item.href}>
+        <Link
+          href={item.href}
+          onClick={close}
+          aria-current={active ? "page" : undefined}
+          className={cn(
+            "block rounded-lg px-4 py-3 text-lg font-medium transition-colors lg:py-2 lg:text-[15px]",
+            active ? "bg-course text-stone" : "text-stone-mute hover:text-stone",
+          )}
+        >
+          {item.label}
+        </Link>
+      </li>
+    );
+  });
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b transition-[background-color,border-color] duration-500",
-        scrolled || open ? "border-line/80 bg-ink-950/90 backdrop-blur-xl" : "border-transparent bg-transparent",
-      )}
-    >
-      <nav
-        aria-label="Primary"
-        className="mx-auto flex h-[76px] w-full max-w-[1240px] items-center justify-between px-5 sm:px-8 lg:px-10"
-      >
-        <Logo onClick={close} />
-
-        <ul className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "relative block px-4 py-2 text-sm font-medium transition-colors duration-300",
-                    active ? "text-paper" : "text-mute hover:text-paper",
-                  )}
-                >
-                  {item.label}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "absolute inset-x-4 -bottom-0.5 h-[2px] origin-left bg-gold transition-transform duration-500 ease-out-expo",
-                      active ? "scale-x-100" : "scale-x-0",
-                    )}
-                  />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="hidden lg:block">
-          <ButtonLink href="/contact" size="md">
-            Let&apos;s Talk
+    <header className="sticky top-0 z-50 bg-deep">
+      <Container>
+        <nav aria-label="Primary" className="flex h-[72px] items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <ul className="-ml-4 hidden gap-1 lg:flex">{links}</ul>
+          <Logo onClick={close} />
+          <div className="hidden justify-self-end lg:block">
+            <ButtonLink href="/contact">Get in touch</ButtonLink>
+          </div>
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="min-h-11 rounded-lg bg-course px-4 text-[15px] font-semibold lg:hidden"
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </nav>
+        <div id="mobile-menu" hidden={!open} className="pb-6 lg:hidden">
+          <ul className="space-y-1">{links}</ul>
+          <ButtonLink href="/contact" size="lg" onClick={close} className="mt-4 w-full">
+            Get in touch
           </ButtonLink>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="inline-flex size-11 items-center justify-center border border-line text-paper transition-colors hover:border-gold hover:text-gold lg:hidden"
-        >
-          {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
-        </button>
-      </nav>
-
-      <div
-        id="mobile-menu"
-        hidden={!open}
-        className="h-[calc(100dvh-76px)] overflow-y-auto border-t border-line bg-ink-950 lg:hidden"
-      >
-        <div className="flex min-h-full flex-col justify-between px-5 pb-10 pt-6 sm:px-8">
-          <ul className="flex flex-col">
-            {navItems.map((item, i) => {
-              const active = pathname === item.href;
-              return (
-                <li key={item.href} className="border-b border-line">
-                  <Link
-                    href={item.href}
-                    onClick={close}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "flex items-baseline justify-between py-6 text-3xl font-extrabold tracking-[-0.03em] transition-colors",
-                      active ? "text-gold" : "text-paper hover:text-gold",
-                    )}
-                  >
-                    {item.label}
-                    <span className="font-mono text-xs font-normal text-mute">0{i + 1}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-10">
-            <ButtonLink href="/contact" size="lg" onClick={close} className="w-full">
-              Get in Touch
-            </ButtonLink>
-            <p className="mt-6 text-sm text-mute">Where Intent Meets Performance.</p>
-          </div>
-        </div>
-      </div>
+      </Container>
     </header>
   );
 }

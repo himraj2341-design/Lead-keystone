@@ -1,88 +1,51 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/Container";
+import { focuses } from "@/lib/focuses";
 import { navItems, site } from "@/lib/site";
 
-const capabilities = [
-  { label: "First-Party Email Marketing", href: "/business-focuses#email-marketing" },
-  { label: "Native Advertising", href: "/business-focuses#native-advertising" },
-  { label: "Performance Media Buying", href: "/business-focuses#media-buying" },
-  { label: "Consumer Lead Generation", href: "/business-focuses#lead-generation" },
-  { label: "Advertiser Partnerships", href: "/business-focuses#partnerships" },
-];
+const linkClass = "text-stone-mute transition-colors hover:text-stone";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-line bg-ink-950">
-      <Container className="grid gap-14 py-20 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <Logo />
-          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-mute">
-            A performance marketing and customer acquisition company helping advertisers and direct brands reach
-            consumers at the point of decision.
-          </p>
-          <p className="mt-8 text-2xl font-extrabold tracking-[-0.03em]">
-            Where Intent Meets <span className="text-gold">Performance.</span>
-          </p>
-        </div>
-
-        <nav aria-label="Footer" className="grid gap-10 sm:grid-cols-3 lg:col-span-7">
-          <div>
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">Company</h2>
-            <ul className="mt-5 space-y-3">
-              {navItems.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="text-sm text-mute transition-colors hover:text-paper">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="sm:col-span-2">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">Capabilities</h2>
-            <ul className="mt-5 space-y-3">
-              {capabilities.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="text-sm text-mute transition-colors hover:text-paper">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="sm:col-span-3">
-            <Link
-              href="/contact"
-              className="group flex items-center justify-between gap-6 border-y border-line py-6 transition-colors hover:border-gold"
-            >
-              <span>
-                <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-mute">
-                  New business
-                </span>
-                <span className="mt-2 block text-xl font-bold tracking-tight">
-                  {site.contactEmail ?? "Start a conversation with our partnerships team"}
-                </span>
-              </span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-6 shrink-0 text-gold transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-              />
-            </Link>
-          </div>
+    <footer className="bg-deep">
+      <Container className="flex flex-col items-center py-16 text-center">
+        <Logo />
+        <p className="mt-5 max-w-md leading-relaxed text-stone-mute">
+          Performance marketing and lead generation for lenders, insurers, financial services companies and consumer
+          brands.
+        </p>
+        {site.contactEmail ? (
+          <a href={`mailto:${site.contactEmail}`} className="mt-4 font-semibold text-sand">
+            {site.contactEmail}
+          </a>
+        ) : null}
+        <nav aria-label="Footer" className="mt-10 space-y-5">
+          <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 font-semibold">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="hover:text-sand">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-3 text-[15px]">
+            {focuses.map((focus) => (
+              <li key={focus.id}>
+                <Link href={`/business-focuses#${focus.id}`} className={linkClass}>
+                  {focus.navLabel}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
+        <p className="mt-12 max-w-2xl text-sm leading-relaxed text-stone-mute">
+          Lead Keystone is a marketing company. It is not a lender, an insurer or a financial adviser, and it does not
+          make credit or coverage decisions.
+        </p>
+        <p className="mt-3 text-sm text-stone-mute">© 2026 Lead Keystone. All rights reserved.</p>
       </Container>
-
-      <div className="border-t border-line">
-        <Container className="flex flex-col gap-3 py-6 text-xs text-mute sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 IntentVale. All rights reserved.</p>
-          <p className="max-w-xl sm:text-right">
-            IntentVale is a marketing company. It is not a lender, insurer or financial adviser and does not make
-            credit or coverage decisions.
-          </p>
-        </Container>
-      </div>
     </footer>
   );
 }

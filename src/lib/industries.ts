@@ -1,35 +1,35 @@
 export type Industry = {
   name: string;
-  /** One-line summary used on the Home page. */
+  /** Used on the Home page. */
   short: string;
-  /** Fuller explanation used on the Business Focuses page. */
+  /** Used on the Business Focuses page. */
   long: string;
 };
 
 export const industries: Industry[] = [
   {
-    name: "Personal Finance",
-    short: "Credit, savings and money-management products that consumers choose through careful comparison.",
-    long: "Consumers selecting a credit card, a savings product, a credit-improvement service or a budgeting tool typically compare several options before acting. We help personal finance advertisers reach these consumers at the point of comparison with accurate, clearly presented offers.",
+    name: "Personal finance",
+    short: "For people choosing a card, a savings account or a better way to budget.",
+    long: "Cards, savings accounts, credit tools and budgeting apps all compete for a place in someone’s routine. We help these companies explain what makes their product worth switching to.",
   },
   {
-    name: "Lending and Personal Loans",
-    short: "Consumers researching personal financing, introduced to lenders whose criteria fit their needs.",
-    long: "Personal loan seekers usually begin with a defined need and a short decision window. We build programs that introduce these consumers to lending advertisers whose products, coverage areas and eligibility criteria are a sensible match. IntentVale does not lend or make credit decisions.",
+    name: "Personal lending",
+    short: "For borrowers with a purpose in mind and lenders able to help.",
+    long: "Lenders need inquiries from people they can serve. We introduce borrowers according to where they live, what they need the money for and the criteria each lender has set.",
   },
   {
-    name: "Auto Insurance",
-    short: "Drivers comparing coverage at renewal, after a vehicle purchase or following a life change.",
-    long: "Auto insurance shopping clusters around specific triggers: a policy renewal, a vehicle purchase, a relocation or a change in household. We concentrate campaigns on these moments and connect interested drivers with insurance advertisers. IntentVale is not an insurer and does not quote or bind coverage.",
+    name: "Auto insurance",
+    short: "For drivers whose renewal, car or address has just changed.",
+    long: "Insurers want to be considered at the moment a driver decides to shop around. We plan campaigns by state and by the event that prompts the search.",
   },
   {
-    name: "Financial Services",
-    short: "Providers whose products demand clarity, accuracy and a high standard of trust.",
-    long: "Banking, wealth, debt-resolution and other financial services providers need acquisition that respects regulatory expectations and their own brand standards. We build targeted programs around each provider’s approved messaging, disclosures and audience requirements.",
+    name: "Financial services",
+    short: "For companies whose products deserve a proper explanation.",
+    long: "Banks and other financial companies have complex products and strict rules on how to describe them. We work within approved wording and give people enough detail to decide.",
   },
   {
-    name: "Consumer-Focused Brands",
-    short: "Direct brands seeking accountable, performance-based customer growth.",
-    long: "Direct-to-consumer and consumer-facing brands benefit from the discipline we apply in financial categories: audiences selected for fit, creative tested continuously and budget directed toward the channels that produce customers rather than traffic alone.",
+    name: "Consumer brands",
+    short: "For brands that sell direct and need each sale to pay its way.",
+    long: "Brands that sell directly to customers feel every rise in advertising cost. We test offers and audiences on small budgets, then grow the ones that bring in buyers at a workable price.",
   },
 ];

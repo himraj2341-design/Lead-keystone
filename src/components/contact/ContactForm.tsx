@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
-import { AlertCircle, CheckCircle2, ChevronDown, FlaskConical, Loader2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, ChevronDown, Info, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/components/ui/cn";
 
@@ -99,7 +99,7 @@ function simulateDemoSubmission(): Promise<void> {
 }
 
 const inputBase =
-  "block w-full border bg-ink-950 px-4 text-[15px] text-paper placeholder:text-mute/60 transition-colors duration-200 focus:outline-none focus-visible:outline-none focus:border-gold focus:ring-1 focus:ring-gold disabled:opacity-60";
+  "block w-full rounded-lg border bg-deep px-4 text-base text-stone placeholder:text-stone-mute/75 transition-colors duration-200 focus:outline-none focus-visible:outline-none focus:border-sand focus:ring-1 focus:ring-sand disabled:opacity-60";
 
 export function ContactForm() {
   const formId = useId();
@@ -169,16 +169,16 @@ export function ContactForm() {
         tabIndex={-1}
         role="status"
         aria-live="polite"
-        className="border border-gold/50 bg-ink-900 p-8 focus:outline-none sm:p-12"
+        className="focus:outline-none"
       >
-        <CheckCircle2 className="size-10 text-gold" aria-hidden="true" />
-        <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-gold">Demo submission complete</p>
-        <h3 className="mt-3 text-3xl font-extrabold tracking-[-0.03em]">
+        <CheckCircle2 className="size-10 text-sand" aria-hidden="true" />
+        <p className="mt-8 font-semibold text-sand">Demo submission complete</p>
+        <h2 className="mt-3 text-3xl font-semibold">
           Thank you{submittedName ? `, ${submittedName}` : ""}.
-        </h3>
-        <p className="mt-4 max-w-lg leading-relaxed text-mute">
+        </h2>
+        <p className="mt-4 max-w-lg leading-relaxed text-stone-mute">
           Your details passed validation and the demo submission flow finished successfully. Please note this form is
-          a frontend demonstration only: <strong className="font-semibold text-paper">your message has not been sent</strong>{" "}
+          a frontend demonstration only: <strong className="font-semibold text-stone">your message has not been sent</strong>{" "}
           and no data was stored or transmitted.
         </p>
         <div className="mt-8">
@@ -194,11 +194,11 @@ export function ContactForm() {
     <form noValidate onSubmit={handleSubmit} aria-describedby={`${formId}-demo`} className="relative">
       <div
         id={`${formId}-demo`}
-        className="mb-8 flex gap-3 border border-dashed border-gold/50 bg-gold/5 px-4 py-3 text-sm leading-relaxed text-paper/90"
+        className="mb-8 flex gap-3 rounded-lg bg-course px-4 py-3 text-[15px] leading-relaxed text-stone"
       >
-        <FlaskConical className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+        <Info className="mt-0.5 size-4 shrink-0 text-sand" aria-hidden="true" />
         <p>
-          <span className="font-semibold text-gold">Demo form.</span> This form is not yet connected to any email or
+          <span className="font-semibold text-sand">Demo form.</span> This form is not yet connected to any email or
           backend service. Submitting runs a frontend demonstration only — nothing is sent.
         </p>
       </div>
@@ -208,7 +208,7 @@ export function ContactForm() {
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="mb-8 border border-danger/50 bg-danger/5 p-5 focus:outline-none"
+          className="mb-8 rounded-lg bg-deep p-5 focus:outline-none"
         >
           <p className="flex items-center gap-2 font-semibold text-danger">
             <AlertCircle className="size-4" aria-hidden="true" />
@@ -216,8 +216,8 @@ export function ContactForm() {
           </p>
           <ul className="mt-3 space-y-1 pl-6 text-sm">
             {errorList.map((name) => (
-              <li key={name} className="list-disc text-mute marker:text-danger">
-                <a href={`#${fieldId(name)}`} className="underline decoration-line underline-offset-4 hover:text-paper">
+              <li key={name} className="list-disc text-stone-mute marker:text-danger">
+                <a href={`#${fieldId(name)}`} className="underline decoration-seam underline-offset-4 hover:text-stone">
                   {labels[name]}: {errors[name]}
                 </a>
               </li>
@@ -227,7 +227,7 @@ export function ContactForm() {
       ) : null}
 
       {status === "error" && errorList.length === 0 ? (
-        <div role="alert" className="mb-8 border border-danger/50 bg-danger/5 p-5 text-sm text-danger">
+        <div role="alert" className="mb-8 rounded-lg bg-deep p-5 text-sm text-danger">
           Something went wrong while running the demo submission. Please try again.
         </div>
       ) : null}
@@ -244,7 +244,7 @@ export function ContactForm() {
               value={values.fullName}
               onChange={handleChange}
               onBlur={handleBlur}
-              className={cn(inputBase, "h-13", props["aria-invalid"] ? "border-danger" : "border-line")}
+              className={cn(inputBase, "h-13", props["aria-invalid"] ? "border-danger" : "border-seam")}
             />
           )}
         </Field>
@@ -259,7 +259,7 @@ export function ContactForm() {
               value={values.workEmail}
               onChange={handleChange}
               onBlur={handleBlur}
-              className={cn(inputBase, "h-13", props["aria-invalid"] ? "border-danger" : "border-line")}
+              className={cn(inputBase, "h-13", props["aria-invalid"] ? "border-danger" : "border-seam")}
             />
           )}
         </Field>
@@ -273,7 +273,7 @@ export function ContactForm() {
               value={values.company}
               onChange={handleChange}
               onBlur={handleBlur}
-              className={cn(inputBase, "h-13", props["aria-invalid"] ? "border-danger" : "border-line")}
+              className={cn(inputBase, "h-13", props["aria-invalid"] ? "border-danger" : "border-seam")}
             />
           )}
         </Field>
@@ -288,7 +288,7 @@ export function ContactForm() {
               value={values.phone}
               onChange={handleChange}
               onBlur={handleBlur}
-              className={cn(inputBase, "h-13", props["aria-invalid"] ? "border-danger" : "border-line")}
+              className={cn(inputBase, "h-13", props["aria-invalid"] ? "border-danger" : "border-seam")}
             />
           )}
         </Field>
@@ -303,20 +303,20 @@ export function ContactForm() {
                 className={cn(
                   inputBase,
                   "h-13 appearance-none pr-12",
-                  values.inquiryType ? "text-paper" : "text-mute/80",
-                  props["aria-invalid"] ? "border-danger" : "border-line",
+                  values.inquiryType ? "text-stone" : "text-stone-mute",
+                  props["aria-invalid"] ? "border-danger" : "border-seam",
                 )}
               >
                 <option value="" disabled>
                   Select an inquiry type
                 </option>
                 {inquiryTypes.map((type) => (
-                  <option key={type} value={type} className="bg-ink-900 text-paper">
+                  <option key={type} value={type} className="bg-lift text-stone">
                     {type}
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-mute" aria-hidden="true" />
+              <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-stone-mute" aria-hidden="true" />
             </div>
           )}
         </Field>
@@ -342,15 +342,15 @@ export function ContactForm() {
               value={values.message}
               onChange={handleChange}
               onBlur={handleBlur}
-              className={cn(inputBase, "resize-y py-3.5 leading-relaxed", props["aria-invalid"] ? "border-danger" : "border-line")}
+              className={cn(inputBase, "resize-y py-3.5 leading-relaxed", props["aria-invalid"] ? "border-danger" : "border-seam")}
             />
           )}
         </Field>
       </fieldset>
 
       <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-mute">
-          <span className="text-gold" aria-hidden="true">*</span> Required fields
+        <p className="text-sm text-stone-mute">
+          <span className="text-sand" aria-hidden="true">*</span> Required fields
         </p>
         <Button type="submit" size="lg" disabled={submitting} aria-busy={submitting} className="w-full sm:w-auto">
           {submitting ? (
@@ -361,7 +361,6 @@ export function ContactForm() {
           ) : (
             <span className="flex items-center gap-2.5">
               Send Inquiry
-              <Send className="size-4" aria-hidden="true" />
             </span>
           )}
         </Button>
@@ -399,16 +398,16 @@ function Field({ id, errorId, name, label, required, optional, error, hint, clas
   return (
     <div className={className}>
       <div className="mb-2.5 flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="text-sm font-semibold text-paper">
+        <label htmlFor={id} className="text-sm font-semibold text-stone">
           {label}
           {required ? (
-            <span className="ml-1 text-gold" aria-hidden="true">
+            <span className="ml-1 text-sand" aria-hidden="true">
               *
             </span>
           ) : null}
-          {optional ? <span className="ml-2 font-normal text-mute">(optional)</span> : null}
+          {optional ? <span className="ml-2 font-normal text-stone-mute">(optional)</span> : null}
         </label>
-        {hint ? <span className="font-mono text-[11px] text-mute">{hint}</span> : null}
+        {hint ? <span className="text-sm text-stone-mute">{hint}</span> : null}
       </div>
       {children({
         id,

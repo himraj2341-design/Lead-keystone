@@ -10,14 +10,10 @@ export const navItems: NavItem[] = [
 ];
 
 export const site = {
-  name: "IntentVale",
-  tagline: "Where Intent Meets Performance.",
+  name: "Lead Keystone",
+  tagline: "Lead generation, built to bear weight.",
   description:
-    "IntentVale is a performance marketing and lead generation company connecting advertisers and direct brands with relevant consumers through media buying, first-party email marketing, native advertising and consumer lead generation.",
-  /**
-   * PLACEHOLDER — real business contact details have not been provided.
-   * Set these values once confirmed; components hide them while null.
-   */
+    "Lead Keystone is a performance marketing and lead generation company. We bring lenders, insurers, financial services companies and consumer brands together with people who are looking for what they sell.",
+  /** PLACEHOLDER: set once the client confirms an address. Hidden while null. */
   contactEmail: null as string | null,
-  location: null as string | null,
 } as const;
