@@ -1,0 +1,22 @@
+import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
+import { cn } from "./cn";
+
+type ContainerProps<T extends ElementType> = {
+  as?: T;
+  children: ReactNode;
+  className?: string;
+} & Omit<ComponentPropsWithoutRef<T>, "as" | "children" | "className">;
+
+export function Container<T extends ElementType = "div">({
+  as,
+  children,
+  className,
+  ...rest
+}: ContainerProps<T>) {
+  const Tag = as ?? "div";
+  return (
+    <Tag className={cn("mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10", className)} {...rest}>
+      {children}
+    </Tag>
+  );
+}
