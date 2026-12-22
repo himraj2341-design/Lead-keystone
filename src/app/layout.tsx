@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Besley, Instrument_Sans } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -35,7 +36,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${besley.variable} ${instrument.variable} antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${besley.variable} ${instrument.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
         <a
           href="#main"
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <ScrollToTop />
         <Navbar />
         <main id="main" className="flex-1">
           {children}
